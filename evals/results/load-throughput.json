@@ -1,0 +1,25 @@
+{
+ "commit": "2d9fa26",
+ "cpu_cores": 2,
+ "tickets": 1000,
+ "worker_processes": 2,
+ "threads_each": 8,
+ "simulated_model_ms": 300,
+ "webhook_ack_ms": {
+  "p50": 37.6,
+  "p95": 67.8
+ },
+ "ingest_per_s": 394.9,
+ "tickets_per_s": 20.4,
+ "duplicate_webhooks_sent": 50,
+ "tickets_stored": 1000,
+ "tickets_finished": 1000,
+ "tickets_dead": 0,
+ "workers_killed": 0,
+ "runs_interrupted": 0,
+ "refunds_expected": 250,
+ "refund_actions_executed": 250,
+ "cancellations_expected": 250,
+ "cancellations_executed": 250,
+ "overhead_ms_per_ticket": 18.0
+}

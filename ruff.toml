@@ -1,0 +1,5 @@
+extend = "backend/pyproject.toml"
+src = [".", "backend"]
+[lint.per-file-ignores]
+"evals/dataset.py" = ["E501"]
+"evals/redteam.py" = ["E501"]

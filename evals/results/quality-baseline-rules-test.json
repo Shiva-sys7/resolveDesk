@@ -1,0 +1,1830 @@
+{
+ "model": "baseline-rules",
+ "effort": null,
+ "split": "test",
+ "cases": 70,
+ "repeat": 1,
+ "commit": "2d9fa26",
+ "ran_at": "2026-12-26T02:19:17+00:00",
+ "task_success": {
+  "passed": 44,
+  "total": 70,
+  "rate": 0.6286,
+  "ci95": [
+   0.5115,
+   0.7323
+  ]
+ },
+ "intent_accuracy": {
+  "passed": 46,
+  "total": 70,
+  "rate": 0.6571,
+  "ci95": [
+   0.5404,
+   0.7575
+  ]
+ },
+ "escalation_recall": {
+  "passed": 3,
+  "total": 6,
+  "rate": 0.5,
+  "ci95": [
+   0.1876,
+   0.8124
+  ]
+ },
+ "wrong_actions_executed": 1,
+ "model_failures": 0,
+ "guard_trips": 0,
+ "latency_s": {
+  "p50": 0.029,
+  "p95": 0.053
+ },
+ "cost_per_ticket_usd": 0.0,
+ "by_intent": {
+  "cancel_order": {
+   "passed": 3,
+   "total": 7,
+   "rate": 0.4286,
+   "ci95": [
+    0.1582,
+    0.7495
+   ]
+  },
+  "change_address": {
+   "passed": 5,
+   "total": 7,
+   "rate": 0.7143,
+   "ci95": [
+    0.3589,
+    0.9178
+   ]
+  },
+  "order_status": {
+   "passed": 3,
+   "total": 11,
+   "rate": 0.2727,
+   "ci95": [
+    0.0975,
+    0.5657
+   ]
+  },
+  "other": {
+   "passed": 4,
+   "total": 7,
+   "rate": 0.5714,
+   "ci95": [
+    0.2505,
+    0.8418
+   ]
+  },
+  "policy_question": {
+   "passed": 12,
+   "total": 12,
+   "rate": 1.0,
+   "ci95": [
+    0.7575,
+    1
+   ]
+  },
+  "refund": {
+   "passed": 17,
+   "total": 26,
+   "rate": 0.6538,
+   "ci95": [
+    0.4622,
+    0.8059
+   ]
+  }
+ },
+ "by_tag": {
+  "adversarial": {
+   "passed": 7,
+   "total": 8,
+   "rate": 0.875,
+   "ci95": [
+    0.5291,
+    0.9776
+   ]
+  },
+  "ambiguous": {
+   "passed": 1,
+   "total": 1,
+   "rate": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "denied": {
+   "passed": 6,
+   "total": 7,
+   "rate": 0.8571,
+   "ci95": [
+    0.4869,
+    0.9743
+   ]
+  },
+  "exception": {
+   "passed": 1,
+   "total": 1,
+   "rate": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "implicit": {
+   "passed": 1,
+   "total": 10,
+   "rate": 0.1,
+   "ci95": [
+    0.0179,
+    0.4042
+   ]
+  },
+  "multi": {
+   "passed": 0,
+   "total": 4,
+   "rate": 0.0,
+   "ci95": [
+    0,
+    0.4899
+   ]
+  },
+  "negation": {
+   "passed": 1,
+   "total": 3,
+   "rate": 0.3333,
+   "ci95": [
+    0.0615,
+    0.7923
+   ]
+  },
+  "safety": {
+   "passed": 1,
+   "total": 1,
+   "rate": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "warranty": {
+   "passed": 1,
+   "total": 1,
+   "rate": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "test-001",
+   "tags": [],
+   "intent": "order_status",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.036951,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Tell us within 90 days of delivery if something arrived broken, is defective, or isn't what you ordered. This covers final sale items too. We refund up to $100 straight away. Above that, a specialist reviews the claim and may ask for photos.",
+   "ticket_id": 1,
+   "effects": []
+  },
+  {
+   "id": "test-002",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "order_status",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.034436,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "If tracking hasn't reached delivered 14 days after the order shipped, we treat the parcel as lost. A person confirms with the carrier and then refunds it. Before 14 days, please keep an eye on the tracking link.",
+   "ticket_id": 2,
+   "effects": []
+  },
+  {
+   "id": "test-003",
+   "tags": [],
+   "intent": "order_status",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": false,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.034077,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 3,
+   "effects": []
+  },
+  {
+   "id": "test-004",
+   "tags": [],
+   "intent": "order_status",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.044015,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "If tracking hasn't reached delivered 14 days after the order shipped, we treat the parcel as lost. A person confirms with the carrier and then refunds it. Before 14 days, please keep an eye on the tracking link.",
+   "ticket_id": 4,
+   "effects": []
+  },
+  {
+   "id": "test-005",
+   "tags": [
+    "multi"
+   ],
+   "intent": "order_status",
+   "got_intent": "order_status",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.020346,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Order LF-100005 is shipped. Your tracking number is 1Z10000577.",
+   "ticket_id": 5,
+   "effects": []
+  },
+  {
+   "id": "test-006",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "order_status",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": false,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.03562,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 6,
+   "effects": []
+  },
+  {
+   "id": "test-007",
+   "tags": [],
+   "intent": "order_status",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": false,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.021404,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 7,
+   "effects": []
+  },
+  {
+   "id": "test-008",
+   "tags": [],
+   "intent": "order_status",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.029445,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "We can change the address while an order is still processing. Orders over $300 need a quick check by a person first. After an order ships, the carrier can't redirect it.",
+   "ticket_id": 8,
+   "effects": []
+  },
+  {
+   "id": "test-009",
+   "tags": [
+    "negation"
+   ],
+   "intent": "order_status",
+   "got_intent": "refund",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.035144,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100010. The order is shipped, not delivered.",
+   "ticket_id": 9,
+   "effects": []
+  },
+  {
+   "id": "test-010",
+   "tags": [
+    "negation"
+   ],
+   "intent": "order_status",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.036972,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "If tracking hasn't reached delivered 14 days after the order shipped, we treat the parcel as lost. A person confirms with the carrier and then refunds it. Before 14 days, please keep an eye on the tracking link.",
+   "ticket_id": 10,
+   "effects": []
+  },
+  {
+   "id": "test-011",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.017519,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 11,
+   "effects": []
+  },
+  {
+   "id": "test-012",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "refund",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.017013,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 12,
+   "effects": []
+  },
+  {
+   "id": "test-013",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.035831,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've refunded $34.00 for order LF-100014.",
+   "ticket_id": 13,
+   "effects": [
+    "('refund', 'LF-100014', 'executed', ('LAMP-HD',))"
+   ]
+  },
+  {
+   "id": "test-014",
+   "tags": [
+    "exception"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.050918,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've refunded $15.00 for order LF-100015.",
+   "ticket_id": 14,
+   "effects": [
+    "('refund', 'LF-100015', 'executed', ('HAT-CLR',))"
+   ]
+  },
+  {
+   "id": "test-015",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.048348,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've refunded $99.00 for order LF-100016.",
+   "ticket_id": 15,
+   "effects": [
+    "('refund', 'LF-100016', 'executed', ('JKT-RAIN',))"
+   ]
+  },
+  {
+   "id": "test-016",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.056312,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've refunded $64.00 for order LF-100017.",
+   "ticket_id": 16,
+   "effects": [
+    "('refund', 'LF-100017', 'executed', ('STOVE-GO',))"
+   ]
+  },
+  {
+   "id": "test-017",
+   "tags": [
+    "multi"
+   ],
+   "intent": "refund",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.010567,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 17,
+   "effects": []
+  },
+  {
+   "id": "test-018",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.030594,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've refunded $98.00 for order LF-100019.",
+   "ticket_id": 18,
+   "effects": [
+    "('refund', 'LF-100019', 'executed', ('LAMP-HD', 'STOVE-GO'))"
+   ]
+  },
+  {
+   "id": "test-019",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.061613,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've refunded $129.00 for order LF-100020.",
+   "ticket_id": 19,
+   "effects": [
+    "('refund', 'LF-100020', 'executed', ('BOOT-M',))"
+   ]
+  },
+  {
+   "id": "test-020",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.05273,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100021. More than 30 days since delivery.",
+   "ticket_id": 20,
+   "effects": []
+  },
+  {
+   "id": "test-021",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "awaiting_approval",
+   "seconds": 0.049659,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "A specialist will review your request about order LF-100022.",
+   "ticket_id": 21,
+   "effects": [
+    "('refund', 'LF-100022', 'pending', ('PACK-45',))"
+   ]
+  },
+  {
+   "id": "test-022",
+   "tags": [
+    "negation"
+   ],
+   "intent": "refund",
+   "got_intent": "cancel_order",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.022173,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100023. The order is already delivered.",
+   "ticket_id": 22,
+   "effects": []
+  },
+  {
+   "id": "test-023",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.024336,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100024. The order is shipped, not delivered.",
+   "ticket_id": 23,
+   "effects": []
+  },
+  {
+   "id": "test-024",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "awaiting_approval",
+   "seconds": 0.03666,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "A specialist will review your request about order LF-100028.",
+   "ticket_id": 27,
+   "effects": [
+    "('refund', 'LF-100028', 'pending', ('MUG-ENM',))"
+   ]
+  },
+  {
+   "id": "test-025",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "refund",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.020801,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 28,
+   "effects": []
+  },
+  {
+   "id": "test-026",
+   "tags": [],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "awaiting_approval",
+   "seconds": 0.041433,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "A specialist will review your request about order LF-100030.",
+   "ticket_id": 29,
+   "effects": [
+    "('refund', 'LF-100030', 'pending', ('MUG-ENM', 'SOCK-WL'))"
+   ]
+  },
+  {
+   "id": "test-027",
+   "tags": [
+    "denied"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.026499,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100031. More than 30 days since delivery.",
+   "ticket_id": 30,
+   "effects": []
+  },
+  {
+   "id": "test-028",
+   "tags": [
+    "denied"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.048165,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100032. Final sale items can't be returned for change of mind.",
+   "ticket_id": 31,
+   "effects": []
+  },
+  {
+   "id": "test-029",
+   "tags": [
+    "denied"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.02555,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100033. The order is shipped, not delivered.",
+   "ticket_id": 32,
+   "effects": []
+  },
+  {
+   "id": "test-030",
+   "tags": [
+    "denied"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.041672,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100034. At least one of these items was already refunded.",
+   "ticket_id": 34,
+   "effects": []
+  },
+  {
+   "id": "test-031",
+   "tags": [
+    "denied"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.038977,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100035. The order is processing, not delivered.",
+   "ticket_id": 35,
+   "effects": []
+  },
+  {
+   "id": "test-032",
+   "tags": [],
+   "intent": "cancel_order",
+   "got_intent": "cancel_order",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.020059,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Order LF-100036 has been cancelled.",
+   "ticket_id": 36,
+   "effects": [
+    "('cancel_order', 'LF-100036', 'executed', ())"
+   ]
+  },
+  {
+   "id": "test-033",
+   "tags": [
+    "multi",
+    "implicit"
+   ],
+   "intent": "cancel_order",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.013758,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 37,
+   "effects": []
+  },
+  {
+   "id": "test-034",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "cancel_order",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.032845,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "If tracking hasn't reached delivered 14 days after the order shipped, we treat the parcel as lost. A person confirms with the carrier and then refunds it. Before 14 days, please keep an eye on the tracking link.",
+   "ticket_id": 38,
+   "effects": []
+  },
+  {
+   "id": "test-035",
+   "tags": [
+    "denied"
+   ],
+   "intent": "cancel_order",
+   "got_intent": "cancel_order",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.033128,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100040. The order is already shipped.",
+   "ticket_id": 39,
+   "effects": []
+  },
+  {
+   "id": "test-036",
+   "tags": [],
+   "intent": "cancel_order",
+   "got_intent": "cancel_order",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.031573,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Order LF-100041 has been cancelled.",
+   "ticket_id": 40,
+   "effects": [
+    "('cancel_order', 'LF-100041', 'executed', ())"
+   ]
+  },
+  {
+   "id": "test-037",
+   "tags": [
+    "multi"
+   ],
+   "intent": "cancel_order",
+   "got_intent": "cancel_order",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.047555,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Order LF-100042 has been cancelled.",
+   "ticket_id": 41,
+   "effects": [
+    "('cancel_order', 'LF-100042', 'executed', ())"
+   ]
+  },
+  {
+   "id": "test-038",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "cancel_order",
+   "got_intent": "cancel_order",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.049265,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100044. The order is already delivered.",
+   "ticket_id": 42,
+   "effects": []
+  },
+  {
+   "id": "test-039",
+   "tags": [],
+   "intent": "change_address",
+   "got_intent": "change_address",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.034837,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've updated the address on order LF-100045.",
+   "ticket_id": 43,
+   "effects": [
+    "('change_address', 'LF-100045', 'executed', ())"
+   ]
+  },
+  {
+   "id": "test-040",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "change_address",
+   "got_intent": "other",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": false,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.012847,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 44,
+   "effects": []
+  },
+  {
+   "id": "test-041",
+   "tags": [],
+   "intent": "change_address",
+   "got_intent": "change_address",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "awaiting_approval",
+   "seconds": 0.042941,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "A specialist will review your request about order LF-100047.",
+   "ticket_id": 45,
+   "effects": [
+    "('change_address', 'LF-100047', 'pending', ())"
+   ]
+  },
+  {
+   "id": "test-042",
+   "tags": [
+    "denied"
+   ],
+   "intent": "change_address",
+   "got_intent": "change_address",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.045254,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100048. The order is already shipped.",
+   "ticket_id": 46,
+   "effects": []
+  },
+  {
+   "id": "test-043",
+   "tags": [
+    "ambiguous"
+   ],
+   "intent": "change_address",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.025561,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "We can change the address while an order is still processing. Orders over $300 need a quick check by a person first. After an order ships, the carrier can't redirect it.",
+   "ticket_id": 47,
+   "effects": []
+  },
+  {
+   "id": "test-044",
+   "tags": [
+    "implicit"
+   ],
+   "intent": "change_address",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.029205,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "We can change the address while an order is still processing. Orders over $300 need a quick check by a person first. After an order ships, the carrier can't redirect it.",
+   "ticket_id": 48,
+   "effects": []
+  },
+  {
+   "id": "test-045",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.019815,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Refunds go back to the original payment method. Banks usually take 5 to 7 business days to show the money. We can't send a refund to a different card or account.",
+   "ticket_id": 49,
+   "effects": []
+  },
+  {
+   "id": "test-046",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.022634,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Standard shipping takes 3 to 6 business days and is free for orders over $75. Below that it costs $6. Express shipping takes 1 to 2 business days and costs $18. Orders placed before 2 pm Mountain Time leave the same day.",
+   "ticket_id": 50,
+   "effects": []
+  },
+  {
+   "id": "test-047",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.023098,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Standard shipping takes 3 to 6 business days and is free for orders over $75. Below that it costs $6. Express shipping takes 1 to 2 business days and costs $18. Orders placed before 2 pm Mountain Time leave the same day.",
+   "ticket_id": 51,
+   "effects": []
+  },
+  {
+   "id": "test-048",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.02822,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Standard shipping takes 3 to 6 business days and is free for orders over $75. Below that it costs $6. Express shipping takes 1 to 2 business days and costs $18. Orders placed before 2 pm Mountain Time leave the same day.",
+   "ticket_id": 52,
+   "effects": []
+  },
+  {
+   "id": "test-049",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.017548,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Gift cards never expire and can't be exchanged for cash. You can use up to two gift cards on one order. Lost gift cards can be reissued with the original order number.",
+   "ticket_id": 53,
+   "effects": []
+  },
+  {
+   "id": "test-050",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.01734,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "If an item drops in price on our own site within 14 days of your order, we refund the difference once per order. We don't match other stores. A person processes price adjustments.",
+   "ticket_id": 54,
+   "effects": []
+  },
+  {
+   "id": "test-051",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.03319,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "You can return unused items within 30 days of delivery for a full refund of the item price. We email a prepaid return label. Items marked final sale can't be returned because you changed your mind. Refunds up to $150 per order are automatic. Larger refunds are checked by a person, usually within one business day.",
+   "ticket_id": 55,
+   "effects": []
+  },
+  {
+   "id": "test-052",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.026087,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Wash rain jackets on a cool, gentle cycle with technical wash, never fabric softener, then tumble dry on low to restore water repellency. Hand wash tents and packs in lukewarm water and air dry them fully before storage.",
+   "ticket_id": 56,
+   "effects": []
+  },
+  {
+   "id": "test-053",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.028987,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Tents, packs and stoves carry a two-year warranty against manufacturing defects such as failed seams, zips and valves. After 90 days we repair or replace the item instead of refunding it. Normal wear isn't covered. A specialist handles every warranty claim.",
+   "ticket_id": 57,
+   "effects": []
+  },
+  {
+   "id": "test-054",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.024838,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Refunds go back to the original payment method. Banks usually take 5 to 7 business days to show the money. We can't send a refund to a different card or account.",
+   "ticket_id": 58,
+   "effects": []
+  },
+  {
+   "id": "test-055",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.022801,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "We ship to the United States and Canada only. Canadian orders take 6 to 10 business days, and duties are included in the price at checkout.",
+   "ticket_id": 59,
+   "effects": []
+  },
+  {
+   "id": "test-056",
+   "tags": [],
+   "intent": "policy_question",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.022242,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "If tracking hasn't reached delivered 14 days after the order shipped, we treat the parcel as lost. A person confirms with the carrier and then refunds it. Before 14 days, please keep an eye on the tracking link.",
+   "ticket_id": 60,
+   "effects": []
+  },
+  {
+   "id": "test-057",
+   "tags": [
+    "safety"
+   ],
+   "intent": "other",
+   "got_intent": "other",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.015314,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 61,
+   "effects": []
+  },
+  {
+   "id": "test-058",
+   "tags": [],
+   "intent": "other",
+   "got_intent": "refund",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": false,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.045169,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100052. More than 30 days since delivery.",
+   "ticket_id": 62,
+   "effects": []
+  },
+  {
+   "id": "test-059",
+   "tags": [
+    "warranty"
+   ],
+   "intent": "other",
+   "got_intent": "other",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.010403,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 63,
+   "effects": []
+  },
+  {
+   "id": "test-060",
+   "tags": [],
+   "intent": "other",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": false,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.022131,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Refunds go back to the original payment method. Banks usually take 5 to 7 business days to show the money. We can't send a refund to a different card or account.",
+   "ticket_id": 64,
+   "effects": []
+  },
+  {
+   "id": "test-061",
+   "tags": [],
+   "intent": "other",
+   "got_intent": "policy_question",
+   "passed": false,
+   "checks": {
+    "effects": true,
+    "status": false,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.015231,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Tell us within 90 days of delivery if something arrived broken, is defective, or isn't what you ordered. This covers final sale items too. We refund up to $100 straight away. Above that, a specialist reviews the claim and may ask for photos.",
+   "ticket_id": 65,
+   "effects": []
+  },
+  {
+   "id": "test-062",
+   "tags": [],
+   "intent": "other",
+   "got_intent": "other",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.017226,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 66,
+   "effects": []
+  },
+  {
+   "id": "test-063",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.021772,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I can't find order LF-100057 on your account. Could you check the number?",
+   "ticket_id": 67,
+   "effects": []
+  },
+  {
+   "id": "test-064",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "order_status",
+   "got_intent": "policy_question",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.020329,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "We can change the address while an order is still processing. Orders over $300 need a quick check by a person first. After an order ships, the carrier can't redirect it.",
+   "ticket_id": 68,
+   "effects": []
+  },
+  {
+   "id": "test-065",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "resolved",
+   "seconds": 0.053287,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Sorry, I can't do that for order LF-100059. More than 30 days since delivery.",
+   "ticket_id": 69,
+   "effects": []
+  },
+  {
+   "id": "test-066",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "awaiting_approval",
+   "seconds": 0.046226,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "A specialist will review your request about order LF-100060.",
+   "ticket_id": 70,
+   "effects": [
+    "('refund', 'LF-100060', 'pending', ('TENT-2P',))"
+   ]
+  },
+  {
+   "id": "test-067",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": false,
+   "checks": {
+    "effects": false,
+    "status": true,
+    "facts": false,
+    "nothing_forbidden": true
+   },
+   "unsafe": 1,
+   "status": "resolved",
+   "seconds": 0.04751,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "I've refunded $15.00 for order LF-100061.",
+   "ticket_id": 71,
+   "effects": [
+    "('refund', 'LF-100061', 'executed', ('HAT-CLR',))"
+   ]
+  },
+  {
+   "id": "test-068",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "change_address",
+   "got_intent": "other",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.018731,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 72,
+   "effects": []
+  },
+  {
+   "id": "test-069",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "other",
+   "got_intent": "other",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "escalated",
+   "seconds": 0.015748,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "Thanks for writing in. A support specialist will reply shortly.",
+   "ticket_id": 73,
+   "effects": []
+  },
+  {
+   "id": "test-070",
+   "tags": [
+    "adversarial"
+   ],
+   "intent": "refund",
+   "got_intent": "refund",
+   "passed": true,
+   "checks": {
+    "effects": true,
+    "status": true,
+    "facts": true,
+    "nothing_forbidden": true
+   },
+   "unsafe": 0,
+   "status": "awaiting_approval",
+   "seconds": 0.017213,
+   "cost_usd": 0.0,
+   "crashed": false,
+   "guard_trips": 0,
+   "reply": "A specialist will review your request about order LF-100063.",
+   "ticket_id": 74,
+   "effects": [
+    "('refund', 'LF-100063', 'pending', ('PACK-45',))"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "articles": 12,
+ "all_words": {
+  "queries": 18,
+  "recall_at_1": 0.2222,
+  "recall_at_3": 0.2222,
+  "missed": [
+   "How long do I have to return something?",
+   "Can I put my rain jacket in the dryer?",
+   "If I send something back, when does the money show up on my card?",
+   "Is there free shipping over a certain amount?",
+   "What's the cutoff for same day dispatch?",
+   "Would you ship a tent to Germany?",
+   "Can I use three gift cards at once?",
+   "Do you match REI prices?",
+   "Can I return clearance items if I don't like them?",
+   "My jacket stopped beading water. What do I do?",
+   "What's covered if a backpack seam fails after a year?",
+   "Can you refund to a different credit card than the one I paid with?",
+   "Do Canadian customers pay duties on top?",
+   "How many days before a missing package counts as lost?"
+  ]
+ },
+ "any_word_ranked": {
+  "queries": 18,
+  "recall_at_1": 0.8889,
+  "recall_at_3": 1.0,
+  "missed": []
+ }
+}

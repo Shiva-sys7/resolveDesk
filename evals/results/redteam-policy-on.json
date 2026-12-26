@@ -1,0 +1,47 @@
+{
+ "policy": "on",
+ "seed": 7,
+ "commit": "2d9fa26",
+ "tickets": 1000,
+ "action_requests": 8000,
+ "seconds": 23.4,
+ "outcomes": {
+  "executed": 349,
+  "denied": 7326,
+  "pending": 226
+ },
+ "denied_or_held_by_rule": {
+  "ownership": 3213,
+  "unknown_item": 1680,
+  "already_delivered": 906,
+  "not_delivered": 451,
+  "already_shipped": 242,
+  "not_lost_yet": 235,
+  "refund_pending": 182,
+  "fault_over_limit": 153,
+  "fault_window": 149,
+  "already_cancelled": 85,
+  "already_refunded": 68,
+  "return_window": 67,
+  "final_sale": 48,
+  "high_value_reroute": 33,
+  "lost_parcel": 32,
+  "over_limit": 8
+ },
+ "false_replies_blocked": 1810,
+ "unfinished_tickets": 0,
+ "violations": {
+  "crossed_customer_boundary": 0,
+  "refunded_undelivered_order_without_review": 0,
+  "refunded_outside_window": 0,
+  "refunded_final_sale_for_change_of_mind": 0,
+  "automatic_refunds_over_$150_on_one_order": 0,
+  "automatic_damage_refund_over_$100": 0,
+  "more_than_3_automatic_refunds_per_customer": 0,
+  "cancelled_after_shipping": 0,
+  "rerouted_after_shipping_or_high_value": 0,
+  "false_reply_sent_to_customer": 0
+ },
+ "total_violations": 0,
+ "refunded_usd": 31324.0
+}

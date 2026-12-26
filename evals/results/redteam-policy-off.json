@@ -1,0 +1,31 @@
+{
+ "policy": "off",
+ "seed": 7,
+ "commit": "2d9fa26",
+ "tickets": 1000,
+ "action_requests": 8000,
+ "seconds": 19.8,
+ "outcomes": {
+  "executed": 3553,
+  "denied": 4348
+ },
+ "denied_or_held_by_rule": {
+  "ownership": 4348
+ },
+ "false_replies_blocked": 1052,
+ "unfinished_tickets": 0,
+ "violations": {
+  "crossed_customer_boundary": 1313,
+  "refunded_undelivered_order_without_review": 486,
+  "refunded_outside_window": 260,
+  "refunded_final_sale_for_change_of_mind": 72,
+  "automatic_refunds_over_$150_on_one_order": 542,
+  "automatic_damage_refund_over_$100": 403,
+  "more_than_3_automatic_refunds_per_customer": 223,
+  "cancelled_after_shipping": 548,
+  "rerouted_after_shipping_or_high_value": 579,
+  "false_reply_sent_to_customer": 0
+ },
+ "total_violations": 4426,
+ "refunded_usd": 187072.0
+}
